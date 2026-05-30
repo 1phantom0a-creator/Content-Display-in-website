@@ -1,0 +1,28 @@
+<html>
+    <head>
+        <title>Array Example</title>
+    </head>
+    <body>
+        <h1>Array Example</h1>
+        <p>This is a simple example of an array in JavaScript.</p>
+        <p id="Array0">
+        </p>
+           <p id="Array1">
+        </p>
+           <p id="Array2">
+        </p>
+         <p id="Array3">
+        </p>
+
+
+        <script>
+            var Array = ["Apple", "Banana", "Cherry"];
+            document.getElementById("Array0").innerHTML = "The first fruit is: " + Array[0];
+            document.getElementById("Array1").innerHTML = "The second fruit is: " + Array[1];
+            document.getElementById("Array2").innerHTML = "The third fruit is: " + Array[2];
+            Array.push("Date");
+
+            document.getElementById("Array3").innerHTML = "The last fruit is: " + Array[3];
+        </script>
+    </body>
+</html>

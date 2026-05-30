@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultimate Utility & Endless Fish 🕒🐟</title>
+    <style>
+        :root {
+            --bg-color: #ADD8E6;
+            --clock-face: #333;
+            --accent-yellow: #FFFF00;
+            --gold-border: #FFD700;
+            --ocean-blue: #0077be;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        nav {
+            margin-top: 15px;
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 10px;
+            z-index: 100;
+        }
+
+        nav button {
+            padding: 8px 12px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            cursor: pointer;
+            border: 2px solid var(--gold-border);
+            background: var(--clock-face);
+            color: var(--accent-yellow);
+            border-radius: 8px;
+            transition: 0.2s;
+        }
+
+        nav button.active { background: var(--accent-yellow); color: var(--clock-face); }
+
+        .screen { display: none; flex-direction: column; align-items: center; justify-content: center; flex-grow: 1; width: 100%; }
+        .screen.active { display: flex; }
+
+        .card {
+            background-color: var(--clock-face);
+            padding: 30px;
+            border-radius: 25px;
+            border: 8px solid var(--gold-border);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            text-align: center;
+            min-width: 300px;
+        }
+
+        h2 { color: white; margin: 0 0 15px 0; }
+        input { padding: 10px; border-radius: 8px; border: none; font-size: 1rem; width: 80%; margin-bottom: 15px; text-align: center; }
+        
+        .big-text { font-family: monospace; font-size: 3rem; color: var(--accent-yellow); margin: 10px 0; }
+
+        .btn-group button { padding: 10px 20px; margin: 5px; border-radius: 8px; border: none; font-weight: bold; cursor: pointer; }
+        .btn-start { background: #4CAF50; color: white; }
+        .btn-stop { background: #f44336; color: white; }
+        .btn-reset { background: #555; color: white; }
+
+        /* Analog Clock */
+        .analog-clock { width: 250px; height: 250px; border-radius: 50%; background: var(--clock-face); border: 8px solid var(--gold-border); position: relative; }
+        .hand { position: absolute; bottom: 50%; left: 50%; transform-origin: bottom; background: white; border-radius: 5px; transform: translateX(-50%); }
+        .s-hand { height: 95px; width: 2px; background: red; }
+        .m-hand { height: 80px; width: 4px; }
+        .h-hand { height: 55px; width: 6px; }
+
+        /* Game Styles */
+        #game-container {
+            position: relative;
+            width: 90vw;
+            max-width: 600px;
+            height: 350px;
+            background: var(--ocean-blue);
+            border: 5px solid var(--gold-border);
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: crosshair;
+            transition: background-color 0.2s;
+        }
+        #player-fish { position: absolute; font-size: 35px; z-index: 10; pointer-events: none; }
+        .enemy { position: absolute; font-size: 25px; }
+        #score-board { color: var(--clock-face); font-size: 1.5rem; margin-bottom: 5px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <button onclick="showScreen('digital')" id="btn-digital">DIGITAL</button>
+        <button onclick="showScreen('analog')" id="btn-analog">ANALOG</button>
+        <button onclick="showScreen('calendar')" id="btn-calendar">CALENDAR</button>
+        <button onclick="showScreen('stopwatch')" id="btn-stopwatch">STOPWATCH</button>
+        <button onclick="showScreen('alarm')" id="btn-alarm">ALARM</button>
+        <button onclick="showScreen('timer')" id="btn-timer">TIMER</button>
+        <button onclick="showScreen('game')" id="btn-game" class="active">FISH GAME 🐟</button>
+    </nav>
+
+    <div id="digital" class="screen">
+        <div class="card"><div id="digital-display" class="big-text">00:00:00</div></div>
+    </div>
+
+    <div id="analog" class="screen">
+        <div class="analog-clock">
+            <div id="h-hand" class="hand h-hand"></div>
+            <div id="m-hand" class="hand m-hand"></div>
+            <div id="s-hand" class="hand s-hand"></div>
+        </div>
+    </div>
+
+    <div id="calendar" class="screen">
+        <div class="card">
+            <div id="cal-day" style="font-size:5rem; color:var(--accent-yellow); font-weight:bold;"></div>
+            <div id="cal-month" style="color:white; font-size:1.5rem; text-transform:uppercase;"></div>
+        </div>
+    </div>
+
+    <div id="stopwatch" class="screen">
+        <div class="card">
+            <div id="sw-display" class="big-text">00:00.00</div>
+            <div class="btn-group">
+                <button class="btn-start" onclick="swStart()">START</button>
+                <button class="btn-stop" onclick="swStop()">STOP</button>
+                <button class="btn-reset" onclick="swReset()">RESET</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="alarm" class="screen">
+        <div class="card">
+            <h2>Set Alarm 🔔</h2>
+            <input type="time" id="alarm-time">
+            <div class="btn-group">
+                <button class="btn-start" onclick="setAlarm()">SET</button>
+                <button class="btn-stop" onclick="clearAlarm()">CLEAR</button>
+            </div>
+            <p id="alarm-status" style="color:var(--accent-yellow); font-weight:bold;"></p>
+        </div>
+    </div>
+
+    <div id="timer" class="screen">
+        <div class="card">
+            <h2>Timer ⏳</h2>
+            <input type="number" id="timer-input" placeholder="Seconds">
+            <div id="timer-display" class="big-text">00:00</div>
+            <div class="btn-group">
+                <button class="btn-start" onclick="startTimer()">START</button>
+                <button class="btn-stop" onclick="stopTimer()">RESET</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="game" class="screen active">
+        <div id="score-board">Score: 0</div>
+        <div id="game-container">
+            <div id="player-fish">🐟</div>
+        </div>
+        <p style="font-weight:bold; color:#333; margin-top:5px;">Collect 🌿 | Avoid 🦈</p>
+    </div>
+
+    <script>
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+            document.getElementById('btn-' + screenId).classList.add('active');
+            
+            gameActive = (screenId === 'game');
+            if(gameActive) spawnLoop(); else resetEnemies();
+        }
+
+        // Audio
+        function playBeep() {
+            const ctx = new (window.AudioContext || window.webkitAudioContext)();
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.connect(gain); gain.connect(ctx.destination);
+            osc.type = "square"; osc.frequency.value = 440;
+            osc.start(); setTimeout(() => osc.stop(), 500);
+        }
+
+        // Clocks
+        let alarmTime = null;
+        function updateClock() {
+            const now = new Date();
+            document.getElementById('digital-display').innerText = now.toLocaleTimeString();
+            document.getElementById('cal-day').innerText = now.getDate();
+            document.getElementById('cal-month').innerText = now.toLocaleString('default', { month: 'long', year: 'numeric' });
+            
+            const s = now.getSeconds() * 6;
+            const m = now.getMinutes() * 6;
+            const h = (now.getHours() % 12) * 30 + (now.getMinutes() / 2);
+            document.getElementById('s-hand').style.transform = `translateX(-50%) rotate(${s}deg)`;
+            document.getElementById('m-hand').style.transform = `translateX(-50%) rotate(${m}deg)`;
+            document.getElementById('h-hand').style.transform = `translateX(-50%) rotate(${h}deg)`;
+
+            const current = now.getHours().toString().padStart(2,'0') + ":" + now.getMinutes().toString().padStart(2,'0');
+            if (alarmTime === current && now.getSeconds() === 0) {
+                playBeep(); alert("ALARM!"); alarmTime = null; document.getElementById('alarm-status').innerText = "";
+            }
+        }
+        setInterval(updateClock, 1000);
+
+        // Stopwatch
+        let swStartT, swElapsed = 0, swInterval;
+        function swStart() { if(!swInterval) { swStartT = Date.now() - swElapsed; swInterval = setInterval(() => {
+            swElapsed = Date.now() - swStartT;
+            let m = Math.floor(swElapsed/60000).toString().padStart(2,'0');
+            let s = Math.floor((swElapsed%60000)/1000).toString().padStart(2,'0');
+            let ms = Math.floor((swElapsed%1000)/10).toString().padStart(2,'0');
+            document.getElementById('sw-display').innerText = `${m}:${s}.${ms}`;
+        }, 10); }}
+        function swStop() { clearInterval(swInterval); swInterval = null; }
+        function swReset() { swStop(); swElapsed = 0; document.getElementById('sw-display').innerText = "00:00.00"; }
+
+        // Alarm & Timer
+        function setAlarm() { alarmTime = document.getElementById('alarm-time').value; document.getElementById('alarm-status').innerText = alarmTime ? "Active: " + alarmTime : ""; }
+        function clearAlarm() { alarmTime = null; document.getElementById('alarm-status').innerText = ""; }
+
+        let timerLeft, timerInt;
+        function startTimer() {
+            clearInterval(timerInt);
+            timerLeft = parseInt(document.getElementById('timer-input').value);
+            if(!timerLeft) return;
+            timerInt = setInterval(() => {
+                timerLeft--;
+                let m = Math.floor(timerLeft/60).toString().padStart(2,'0');
+                let s = (timerLeft%60).toString().padStart(2,'0');
+                document.getElementById('timer-display').innerText = `${m}:${s}`;
+                if(timerLeft <= 0) { clearInterval(timerInt); playBeep(); alert("Time Up!"); }
+            }, 1000);
+        }
+        function stopTimer() { clearInterval(timerInt); document.getElementById('timer-display').innerText = "00:00"; }
+
+        // Game
+        const container = document.getElementById('game-container');
+        const player = document.getElementById('player-fish');
+        let score = 0, gameActive = true, spawnTimeout;
+
+        container.addEventListener('mousemove', (e) => {
+            const rect = container.getBoundingClientRect();
+            let x = Math.max(0, Math.min(e.clientX - rect.left - 17, rect.width - 35));
+            let y = Math.max(0, Math.min(e.clientY - rect.top - 17, rect.height - 35));
+            player.style.left = x + 'px'; player.style.top = y + 'px';
+        });
+
+        function createEnemy() {
+            if (!gameActive) return;
+            const enemy = document.createElement('div');
+            const isFood = Math.random() > 0.4;
+            enemy.className = 'enemy';
+            enemy.innerText = isFood ? '🌿' : '🦈';
+            enemy.style.left = '610px';
+            enemy.style.top = Math.random() * 320 + 'px';
+            container.appendChild(enemy);
+            
+            let speed = Math.random() * 2 + 3;
+            function move() {
+                if (!gameActive) { enemy.remove(); return; }
+                let curLeft = parseFloat(enemy.style.left);
+                enemy.style.left = (curLeft - speed) + 'px';
+
+                const p = player.getBoundingClientRect(), e = enemy.getBoundingClientRect();
+                if (!(p.right < e.left || p.left > e.right || p.bottom < e.top || p.top > e.bottom)) {
+                    if (isFood) { score += 10; } else { score = 0; container.style.backgroundColor = "#ff6666"; setTimeout(()=>container.style.backgroundColor="var(--ocean-blue)", 150); }
+                    document.getElementById('score-board').innerText = `Score: ${score}`;
+                    enemy.remove(); return;
+                }
+                if (curLeft < -50) enemy.remove(); else requestAnimationFrame(move);
+            }
+            requestAnimationFrame(move);
+        }
+
+        function spawnLoop() { if(gameActive) { createEnemy(); spawnTimeout = setTimeout(spawnLoop, 800); } }
+        function resetEnemies() { clearTimeout(spawnTimeout); document.querySelectorAll('.enemy').forEach(e => e.remove()); }
+
+        updateClock();
+        spawnLoop();
+    </script>
+</body>
+</html>

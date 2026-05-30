@@ -1,0 +1,24 @@
+<html>
+
+<head>
+    <title>hi
+    </title>
+</head>
+<body>
+<h1>Call Back Function</h1>
+<p id = "ok"></p>
+<script>
+    function myDisplayer(some) {
+        document.getElementById("ok").innerHTML = some;
+    }
+
+    function myCalculator(num1, num2, myCallback) {
+        var sum = num1 + num2;
+        myCallback(sum);
+    }
+
+    myCalculator(5, 5, myDisplayer);
+    
+    </script>
+</body>
+</html>

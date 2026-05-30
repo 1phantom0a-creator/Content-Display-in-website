@@ -1,0 +1,45 @@
+<html>
+    <head>
+        <title>Document</title>
+    </head>
+    <body>
+<button onclick="f1()" >Click me</button>
+<p id = "f1"></p>
+<p id="f2"></p>
+<p id="f3"></p>
+
+
+<script>
+function f1(){
+    document.getElementById("f1").innerHTML = "Hello World";}
+    var greeting;
+var time = new Date().getHours();
+if (time < 10) {
+  greeting = "Good morning";
+} else if (time < 20) {
+  greeting = "Good day";
+} else {
+  greeting = "Good evening";
+}
+document.getElementById("f2").innerHTML = greeting;
+document.getElementById("f3").innerHTML = "The time is " + time + " hours.";
+
+
+
+
+
+
+
+</script>
+
+
+
+
+
+
+
+
+
+
+    </body>
+</html>

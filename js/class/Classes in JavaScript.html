@@ -1,0 +1,22 @@
+<html> 
+    <head>
+        <title>Classes in JavaScript</title>
+    </head>
+    <body>
+        <p id="p1"></p>
+        <p id="p2"></p>
+  <script>
+    class piza{
+        constructor(name, price){
+            this.name = name;
+            this.price = price;
+        }
+        
+    }
+    const p1 = new piza("Pepperoni", 10);
+    const p2 = new piza("wago stacke piza", 1000);
+    document.getElementById("p1").innerHTML = p1.name + " $" + p1.price;
+    document.getElementById("p2").innerHTML = p2.name + " $" + p2.price;
+  </script>
+    </body>
+</html>

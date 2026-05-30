@@ -1,0 +1,25 @@
+<html>
+<head>
+    <title>hi
+    </title>
+</head>
+
+<body>
+<h1>JSON and JS Asynchronous</h1>
+<p id = "ok"></p>
+<script>
+    var myObj = {
+        name: "fish",
+        age: 1,
+        city: "water"
+    };
+    var myJSON = JSON.stringify(myObj);
+    var myObj2 = JSON.parse(myJSON);
+
+    document.getElementById("ok").innerHTML = myObj2.name + ", " + myObj2.age + ", " + myObj2.city;
+
+
+</script>
+</body>
+
+</html>

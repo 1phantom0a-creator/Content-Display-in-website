@@ -1,0 +1,32 @@
+<html>
+<head>
+    <title>Palindrome Checker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Palindrome Checker</h1>
+        <input type="text" id="input" placeholder="Enter a string...">
+        <button onclick="checkPalindrome()">Check</button>
+        <p id="result"></p>
+    </div>
+    <script>
+        function checkPalindrome() {
+            var str = document.getElementById("input").value;
+            var cleanedStr = str.replace(/[^A-Za-z0-9]/g, '').toLowerCase();
+            var reversedStr = cleanedStr.split('').reverse().join('');
+            var result = document.getElementById("result");
+            
+            if (cleanedStr === reversedStr) {
+                result.textContent = '"' + str + '" is a palindrome.';
+                result.style.color = "green";
+            } else {
+                result.textContent = '"' + str + '" is not a palindrome.';
+                result.style.color = "red";
+            }
+        }
+        
+
+    </script>
+</body>
+</html>

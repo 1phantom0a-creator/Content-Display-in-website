@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>Navbar</title>
+
+<style>
+    .mySlides {
+
+display: none;
+
+width: 100%;
+
+height: 500px;
+
+}
+
+body {
+
+margin: 0;
+
+font-family: Arial, Helvetica, sans-serif;
+
+}
+
+.topnav {
+
+overflow: hidden;
+
+background-color: #333;
+
+}
+
+.topnav a {
+
+float: left;
+
+color: #1affa3;
+
+text-align: center;
+
+padding: 14px 16px;
+
+text-decoration: none;
+
+font-size: 17px;
+
+}
+
+.topnav a:hover {
+
+background-color: #ddd;
+
+color: black;
+
+}
+
+.topnav a.active {
+
+background-color: #ffe066;
+
+color: black;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+<div class="topnav">
+
+<a class="active" href="#home">Home</a>
+
+<a href="About_Us.html">About_Us</a>
+
+<a href="Gallery.html">Gallery</a>
+
+<a href="Contact_Us.html">Contact_Us</a>
+
+</div>
+<section>
+
+<img class="mySlides" src="2026-05-19_17.12.41.png" alt="Image 1"><h1>🥖</h1>
+
+
+<img class="mySlides" src="2026-05-19_17.12.57.png" alt="Image 2"><h1>🥕🥔</h1>
+
+</section>
+<script>
+var myIndex = 0;
+carousel();
+
+function carousel() {
+    var i;
+    var x = document.getElementsByClassName("mySlides");
+    for (i = 0; i < x.length; i++) {
+        x[i].style.display = "none";
+    }
+    myIndex++;
+    if (myIndex > x.length) {myIndex = 1}
+    x[myIndex-1].style.display = "block";
+    setTimeout(carousel, 3000); // Change image every 2 seconds
+}
+</script>
+</body>
+
+</html>

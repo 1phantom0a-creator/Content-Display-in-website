@@ -1,0 +1,73 @@
+/* Basic setup */
+body,
+html {
+    height: 100%;
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Parallax images */
+.pimg1,
+.pimg3 {
+    position: relative;
+    opacity: 0.75;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* Backgrounds */
+.pimg1 {
+    background-image: url('pimg1.jpg');
+    min-height: 100vh;
+}
+
+.pimg3 {
+    background-image: url('pimg3.jpg');
+    min-height: 400px;
+}
+
+/* Centered text on parallax images */
+.ptext {
+    position: absolute;
+    top: 50%;
+    width: 100%;
+    text-align: center;
+    color: #000;
+    font-size: 27px;
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    transform: translateY(-50%);
+}
+
+/* Text border styling */
+.ptext .border {
+    background-color: #111;
+    color: #fff;
+    padding: 20px;
+}
+
+.ptext .border.trans {
+    background-color: transparent;
+}
+
+/* Section styling */
+.section {
+    text-align: center;
+    padding: 60px 30px;
+}
+
+.section-dark {
+    background-color: #282e34;
+    color: #ddd;
+}
+
+/* Mobile fix: disable parallax on small screens */
+@media (max-width: 568px) {
+
+    .pimg1,
+    .pimg3 {
+        background-attachment: scroll;
+    }
+}

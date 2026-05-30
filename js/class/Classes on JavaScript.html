@@ -1,0 +1,42 @@
+<html>
+
+<head>
+    <title>hi</title>
+</head>
+
+<body>
+    <p id="d1"></p>
+
+    <script>
+
+class fish { 
+
+constructor(name, age) {
+        this.name = name;
+        this.age = age;
+    }
+DIEET() {
+        return "I AM A FISH AND I EAT PLANTS"+this.name;
+
+    }
+
+}
+
+class shark extends fish {
+constructor(name, age, color) {
+        super(name, age);
+        this.color = color;
+    }
+    info() {
+        return "I AM A SHARK AND I EAT fishT"+this.name+" AND I AM "+this.color;
+    }
+}
+
+let f1 = new fish("nemo", 2,"fish");
+let s1 = new shark("dogs and cats and fish (::)", 5, "gray");
+document.getElementById("d1").innerHTML = f1.DIEET() + "<br>" + s1.info();
+    </script>
+
+</body>
+
+</html>
